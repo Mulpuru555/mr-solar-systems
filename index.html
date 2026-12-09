@@ -97,6 +97,9 @@
 
         <!-- HEADER ACTION BUTTONS -->
         <div class="header-actions">
+            <button type="button" class="lang-toggle-btn" id="langToggleBtn" aria-label="Switch Language">
+                🌐 తెలుగు
+            </button>
             <a href="#service" class="quote-btn-header">
                 <span class="quote-text-full">⚡ Free Consultation</span>
                 <span class="quote-text-mobile">⚡ Quote</span>
@@ -159,6 +162,7 @@
     </div>
 
     <div class="mobile-drawer-cta">
+        <button type="button" class="drawer-lang-btn" id="langToggleBtnMobile">🌐 Switch to తెలుగు (Telugu)</button>
         <a href="#service" class="drawer-cta-primary">
             ⚡ Get Free Quote & Survey
         </a>
@@ -427,6 +431,28 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- DEDICATED COMMERCIAL & INDUSTRIAL ROI BANNER -->
+    <div id="commercial" class="commercial-roi-banner">
+        <div class="commercial-roi-content">
+            <span class="commercial-tag">Commercial, Industrial &amp; Institutional Solar</span>
+            <h3>Built for Hospitals, Schools, Cold Storages, Rice Mills &amp; Showrooms</h3>
+            <p>
+                High-tariff commercial connections across Tenali, Guntur, and Vijayawada recover their solar investment in ~3 years with <strong>Tata 620W N-Type TOPCon</strong> modules.
+            </p>
+            <div class="commercial-roi-metrics">
+                <div class="roi-pill"><strong>40%</strong><span>Accelerated Depreciation Tax Benefit</span></div>
+                <div class="roi-pill"><strong>~3 Years</strong><span>Fast Commercial Payback ROI</span></div>
+                <div class="roi-pill"><strong>3-Phase</strong><span>APCPDCL Net-Metering &amp; Zero-Export</span></div>
+            </div>
+        </div>
+        <div class="commercial-roi-cta">
+            <a href="#service" class="btn-primary-green btn-3d-shine" onclick="selectCommercialInquiry()">
+                <span>Get Commercial Solar Proposal</span>
+                <span>→</span>
+            </a>
         </div>
     </div>
 </section>
@@ -760,6 +786,10 @@
         <span class="section-tag">Client Feedback</span>
         <h2 class="section-title">What Our Solar Customers Say</h2>
         <p class="section-desc">Real stories and feedback from homeowners and businesses who made the switch to clean solar energy with M.R Solar Systems.</p>
+        <div class="google-trust-badge">
+            <span class="gtb-stars">★★★★★</span>
+            <span>400+ Commissioned Systems Across Coastal Andhra Pradesh</span>
+        </div>
     </div>
 
     <div class="testimonials-grid">
@@ -797,6 +827,125 @@
                     <div class="author-location">Repalle, Andhra Pradesh</div>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- BEFORE & AFTER APCPDCL BILL PROOF -->
+<section id="bill-proof" class="bill-proof-section">
+    <div class="section-head">
+        <span class="section-tag">Verified Savings</span>
+        <h2 class="section-title">Real Before &amp; After APCPDCL Bill Impact</h2>
+        <p class="section-desc">See how rooftop Tata Power Solar systems slash monthly electricity bills across Tenali, Guntur &amp; Bapatla.</p>
+    </div>
+
+    <div class="bill-proof-grid">
+        <div class="bill-proof-card">
+            <div class="bill-proof-top">
+                <span class="bill-location-tag">📍 Tenali • 3 kW Home</span>
+                <span class="bill-drop-badge">-96% Bill</span>
+            </div>
+            <div class="bill-compare-row">
+                <div class="bill-before">
+                    <small>BEFORE SOLAR</small>
+                    <strong>₹4,200<span>/mo</span></strong>
+                </div>
+                <div class="bill-arrow">→</div>
+                <div class="bill-after">
+                    <small>AFTER TATA SOLAR</small>
+                    <strong>₹160<span>/mo</span></strong>
+                </div>
+            </div>
+            <p class="bill-proof-note">Includes ₹78,000 PM Surya Ghar subsidy • Net-Metering active</p>
+        </div>
+
+        <div class="bill-proof-card">
+            <div class="bill-proof-top">
+                <span class="bill-location-tag">📍 Guntur • 5 kW Villa</span>
+                <span class="bill-drop-badge">-97% Bill</span>
+            </div>
+            <div class="bill-compare-row">
+                <div class="bill-before">
+                    <small>BEFORE SOLAR</small>
+                    <strong>₹7,800<span>/mo</span></strong>
+                </div>
+                <div class="bill-arrow">→</div>
+                <div class="bill-after">
+                    <small>AFTER TATA SOLAR</small>
+                    <strong>₹240<span>/mo</span></strong>
+                </div>
+            </div>
+            <p class="bill-proof-note">595W Dual-Glass Bifacial • Runs 2 ACs + home appliances</p>
+        </div>
+
+        <div class="bill-proof-card">
+            <div class="bill-proof-top">
+                <span class="bill-location-tag">📍 Bapatla • 10 kW Clinic</span>
+                <span class="bill-drop-badge">-95% Bill</span>
+            </div>
+            <div class="bill-compare-row">
+                <div class="bill-before">
+                    <small>BEFORE SOLAR</small>
+                    <strong>₹14,500<span>/mo</span></strong>
+                </div>
+                <div class="bill-arrow">→</div>
+                <div class="bill-after">
+                    <small>AFTER TATA SOLAR</small>
+                    <strong>₹650<span>/mo</span></strong>
+                </div>
+            </div>
+            <p class="bill-proof-note">620W N-Type TOPCon • 3-Phase Commercial Net-Meter</p>
+        </div>
+    </div>
+</section>
+
+<!-- 30-SECOND SMART SOLAR QUIZ -->
+<section id="quiz" class="quiz-section">
+    <div class="quiz-box">
+        <div class="quiz-head">
+            <span class="section-tag">30-Second Recommendation</span>
+            <h2>Find Your Exact Solar Kit in 3 Taps</h2>
+            <p>Select your property, monthly bill, and roof type — we will match the ideal Tata Power Solar kit and pre-fill your survey request.</p>
+        </div>
+
+        <div class="quiz-steps-grid">
+            <div class="quiz-step-col">
+                <label>1. Property Type</label>
+                <div class="quiz-options" data-quiz-group="property">
+                    <button type="button" class="quiz-opt active" data-val="Home">🏠 Home / Villa</button>
+                    <button type="button" class="quiz-opt" data-val="Commercial">🏢 Shop / Hospital</button>
+                    <button type="button" class="quiz-opt" data-val="Agriculture">🌾 Farm / Cold Storage</button>
+                </div>
+            </div>
+
+            <div class="quiz-step-col">
+                <label>2. Monthly Electricity Bill</label>
+                <div class="quiz-options" data-quiz-group="bill">
+                    <button type="button" class="quiz-opt" data-val="low">₹1,500 – ₹3,000</button>
+                    <button type="button" class="quiz-opt active" data-val="mid">₹3,000 – ₹6,000</button>
+                    <button type="button" class="quiz-opt" data-val="high">₹6,000 – ₹15,000+</button>
+                </div>
+            </div>
+
+            <div class="quiz-step-col">
+                <label>3. Roof Type</label>
+                <div class="quiz-options" data-quiz-group="roof">
+                    <button type="button" class="quiz-opt active" data-val="RCC Slab">🧱 Concrete (RCC)</button>
+                    <button type="button" class="quiz-opt" data-val="Tin Shed">🏗️ Metal / Tin Shed</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-result-bar">
+            <div class="quiz-result-info">
+                <small>RECOMMENDED SYSTEM FOR YOU</small>
+                <strong id="quizResultTitle">3 kW Tata Power Solar DCR System</strong>
+                <span id="quizResultSub">Eligible for ₹78,000 PM Surya Ghar Subsidy • ~₹3,200/mo savings • Non-penetrative RCC HDG structure</span>
+            </div>
+            <a href="#service" id="quizApplyBtn" class="btn-primary-green btn-3d-shine">
+                <span>Book Free Survey for This Kit</span>
+                <span>→</span>
+            </a>
         </div>
     </div>
 </section>
@@ -882,6 +1031,7 @@
             <a href="tel:9154777773" class="branch-call-pill">📞 Call +91 91547 77773</a>
             <a href="https://wa.me/919154777773?text=Hello%20M.R%20Solar%20Systems,%20I%20would%20like%20a%20free%20solar%20consultation." target="_blank" class="branch-wa-pill">💬 WhatsApp Tenali Desk</a>
             <a href="https://www.google.com/maps/search/?api=1&query=Opposite+Bilal+Hotel+Tenali+522201+Andhra+Pradesh" target="_blank" rel="noopener" class="branch-map-pill">🗺️ Tenali Office Directions</a>
+            <a href="https://wa.me/919154777773?text=Hello%20M.R%20Solar%20Systems,%20I%20already%20booked%20and%20would%20like%20to%20check%20my%20installation%20or%20subsidy%20status." target="_blank" class="branch-map-pill">📦 Check Installation Status</a>
         </div>
     </div>
 </section>
@@ -1211,6 +1361,112 @@ document.querySelectorAll(".faq-question").forEach(function(btn) {
         }
     });
 });
+
+// ================= COMMERCIAL PROPOSAL PRE-SELECT =================
+window.selectCommercialInquiry = function() {
+    const sel = document.getElementById("serviceType");
+    if (sel) sel.value = "Commercial Project";
+};
+
+// ================= 30-SECOND SMART SOLAR QUIZ =================
+(function() {
+    const state = { property: "Home", bill: "mid", roof: "RCC Slab" };
+    const titleEl = document.getElementById("quizResultTitle");
+    const subEl = document.getElementById("quizResultSub");
+    const applyBtn = document.getElementById("quizApplyBtn");
+    const serviceSel = document.getElementById("serviceType");
+
+    function updateQuizResult() {
+        if (!titleEl || !subEl) return;
+        let recTitle = "3 kW Tata Power Solar DCR System";
+        let recSub = "Eligible for ₹78,000 PM Surya Ghar Subsidy • ~₹3,200/mo savings";
+        let inquiryVal = "PM Surya Ghar Subsidy";
+
+        if (state.property === "Commercial" || state.property === "Agriculture") {
+            const kw = state.bill === "low" ? "5 kW" : state.bill === "mid" ? "10 kW" : "20 kW+";
+            recTitle = kw + " Tata 620W N-Type TOPCon Commercial System";
+            recSub = "40% Accelerated Depreciation • ~3-Year Payback • 3-Phase Net-Metering";
+            inquiryVal = "Commercial Project";
+        } else {
+            if (state.bill === "low") {
+                recTitle = "2 kW Tata Power Solar DCR System";
+                recSub = "Eligible for ₹60,000 PM Surya Ghar Subsidy • ~₹2,000/mo savings";
+            } else if (state.bill === "mid") {
+                recTitle = "3 kW Tata Power Solar DCR System";
+                recSub = "Eligible for ₹78,000 PM Surya Ghar Subsidy • ~₹3,200/mo savings";
+            } else {
+                recTitle = "5 kW Tata Dual-Glass Bifacial System";
+                recSub = "Eligible for ₹78,000 PM Surya Ghar Subsidy • Up to 90% bill reduction";
+            }
+        }
+
+        const roofNote = state.roof === "Tin Shed"
+            ? "Tin/Metal Shed Rail Mounting"
+            : "Non-penetrative RCC HDG structure";
+        titleEl.textContent = recTitle;
+        subEl.textContent = recSub + " • " + roofNote;
+        if (applyBtn) applyBtn.dataset.inquiry = inquiryVal;
+    }
+
+    document.querySelectorAll(".quiz-options").forEach(function(group) {
+        const groupName = group.dataset.quizGroup;
+        group.querySelectorAll(".quiz-opt").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                group.querySelectorAll(".quiz-opt").forEach(function(b) { b.classList.remove("active"); });
+                this.classList.add("active");
+                state[groupName] = this.dataset.val;
+                updateQuizResult();
+            });
+        });
+    });
+
+    if (applyBtn) {
+        applyBtn.addEventListener("click", function() {
+            if (serviceSel && this.dataset.inquiry) {
+                serviceSel.value = this.dataset.inquiry;
+            }
+        });
+    }
+    updateQuizResult();
+})();
+
+// ================= ENGLISH / TELUGU LANGUAGE TOGGLE =================
+(function() {
+    let currentLang = "en";
+    const translations = [
+        [".hero h2", "FROM SUNLIGHT TO SUSTAINABLE SAVINGS", "సూర్యకాంతితో శాశ్వత కరెంటు ఆదా"],
+        [".hero-glass-card h3", "Best Solar Systems in Tenali & Andhra Pradesh", "తెనాలి & ఆంధ్రప్రదేశ్‌లో అత్యుత్తమ సోలార్ సిస్టమ్స్"],
+        [".subsidy-content h3", "PM Surya Ghar: Muft Bijli Yojana (₹78,000 Subsidy)", "పీఎం సూర్య ఘర్ పథకం (₹78,000 ప్రభుత్వ సబ్సిడీ)"],
+        ["#process .section-title", "Go Solar in 4 Simple Steps", "4 సులభమైన దశల్లో సోలార్ ఏర్పాటు"],
+        ["#calculator .section-title", "Solar Savings & Easy EMI Calculator", "సోలార్ ఆదా & సులభ EMI కాలిక్యులేటర్"],
+        ["#bill-proof .section-title", "Real Before & After APCPDCL Bill Impact", "సోలార్ ముందు & తర్వాత కరెంటు బిల్లు తేడా"],
+        ["#quiz h2", "Find Your Exact Solar Kit in 3 Taps", "3 క్లిక్‌లలో మీ ఇంటికి సరైన సోలార్ కిట్ తెలుసుకోండి"],
+        ["#faq .section-title", "Frequently Asked Questions", "తరచుగా అడిగే ప్రశ్నలు (FAQ)"],
+        ["#service .section-title", "Request a Free Solar Site Visit & Subsidy Check", "ఉచిత రూఫ్‌టాప్ సోలార్ సర్వే & సబ్సిడీ వివరాలు"]
+    ];
+
+    function applyLanguage(lang) {
+        currentLang = lang;
+        translations.forEach(function(pair) {
+            const el = document.querySelector(pair[0]);
+            if (el) el.textContent = lang === "te" ? pair[2] : pair[1];
+        });
+        const btnDesktop = document.getElementById("langToggleBtn");
+        const btnMobile = document.getElementById("langToggleBtnMobile");
+        if (btnDesktop) btnDesktop.textContent = lang === "te" ? "🌐 English" : "🌐 తెలుగు";
+        if (btnMobile) btnMobile.textContent = lang === "te" ? "🌐 Switch to English" : "🌐 Switch to తెలుగు (Telugu)";
+    }
+
+    const btnDesktop = document.getElementById("langToggleBtn");
+    const btnMobile = document.getElementById("langToggleBtnMobile");
+    if (btnDesktop) btnDesktop.addEventListener("click", function() {
+        applyLanguage(currentLang === "en" ? "te" : "en");
+    });
+    if (btnMobile) btnMobile.addEventListener("click", function() {
+        applyLanguage(currentLang === "en" ? "te" : "en");
+        if (typeof closeMobileMenu === "function") closeMobileMenu();
+    });
+})();
 </script>
 
 </body>
