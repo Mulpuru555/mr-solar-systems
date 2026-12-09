@@ -140,35 +140,98 @@
     </div>
 </div>
 
-<!-- HERO SECTION (Tata Motors Futuristic Electric Style) -->
+<!-- HERO SECTION (Tata Motors Futuristic Electric + 3D Solar UI) -->
 <section class="hero">
     <div class="hero-glow-beam"></div>
+    <div class="hero-solar-orb" aria-hidden="true">
+        <div class="solar-orb-ring solar-orb-ring-1"></div>
+        <div class="solar-orb-ring solar-orb-ring-2"></div>
+        <div class="solar-orb-core"></div>
+    </div>
+    <div class="hero-3d-grid" aria-hidden="true"></div>
+    <div class="hero-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
 
-    <div class="hero-container">
-        <div class="hero-subtag">
-            <span class="hero-subtag-dot"></span>
-            <span>Authorized Dealer of Tata Power Solar</span>
+    <div class="hero-container hero-grid-layout">
+        <div class="hero-content-col">
+            <div class="hero-subtag">
+                <span class="hero-subtag-dot"></span>
+                <span>Authorized Dealer of Tata Power Solar</span>
+            </div>
+
+            <h2>FROM SUNLIGHT TO SUSTAINABLE SAVINGS</h2>
+            <div class="hero-movement-text">SOLAR ENERGY THAT MATTERS</div>
+
+            <!-- FLOATING GLASSMORPHIC WELCOME CARD -->
+            <div class="hero-glass-card">
+                <h3>Best Solar Systems in Andhra Pradesh</h3>
+                <p>
+                    Experience world-class clean energy engineering with A-Grade <strong>Tata Power Solar</strong> DCR &amp; N-Type TOPCon bifacial modules. 
+                    Over <strong>400+</strong> residential, agricultural, and commercial solar plants successfully commissioned across Tenali, Guntur, Vijayawada, Bapatla, Chirala &amp; Repalle with full PM Surya Ghar subsidy assistance.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#systems" class="btn-primary-green btn-3d-shine">
+                        <span>Explore Solar Systems</span>
+                        <span>→</span>
+                    </a>
+                    <a href="#calculator" class="btn-secondary-glass">
+                        <span>Calculate Solar Savings &amp; EMI</span>
+                    </a>
+                </div>
+            </div>
         </div>
 
-        <h2>FROM SUNLIGHT TO SUSTAINABLE SAVINGS</h2>
-        <div class="hero-movement-text">SOLAR ENERGY THAT MATTERS</div>
+        <!-- 3D INTERACTIVE SOLAR PANEL ARRAY VISUAL -->
+        <div class="hero-visual-col">
+            <div class="solar-3d-stage" id="heroSolar3D">
+                <!-- Floating 3D Sun Energy Source -->
+                <div class="solar-3d-sun">
+                    <span class="sun-core">☀️</span>
+                    <span class="sun-pulse"></span>
+                </div>
 
-        <!-- FLOATING GLASSMORPHIC WELCOME CARD -->
-        <div class="hero-glass-card">
-            <h3>Best Solar Systems in Andhra Pradesh</h3>
-            <p>
-                Experience world-class clean energy engineering with A-Grade <strong>Tata Power Solar</strong> DCR & N-Type TOPCon bifacial modules. 
-                Over <strong>400+</strong> residential, agricultural, and commercial solar plants successfully commissioned across Tenali, Guntur, Vijayawada, Bapatla, Chirala & Repalle with full PM Surya Ghar subsidy assistance.
-            </p>
+                <!-- 3D Tilted Photovoltaic Panel -->
+                <div class="solar-3d-panel">
+                    <div class="panel-frame-top">
+                        <span>TATA POWER SOLAR • TIER-1</span>
+                        <span class="panel-live-dot"><i></i> ACTIVE</span>
+                    </div>
+                    <div class="panel-cells-grid">
+                        <div class="solar-cell"></div><div class="solar-cell"></div><div class="solar-cell"></div><div class="solar-cell"></div>
+                        <div class="solar-cell"></div><div class="solar-cell"></div><div class="solar-cell"></div><div class="solar-cell"></div>
+                        <div class="solar-cell"></div><div class="solar-cell"></div><div class="solar-cell"></div><div class="solar-cell"></div>
+                    </div>
+                    <div class="panel-sun-sweep"></div>
+                    <div class="panel-frame-bottom">
+                        <div>
+                            <small>CELL TECH</small>
+                            <strong>N-Type TOPCon</strong>
+                        </div>
+                        <div>
+                            <small>OUTPUT</small>
+                            <strong>595W – 620W</strong>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="hero-cta-group">
-                <a href="#systems" class="btn-primary-green">
-                    <span>Explore Solar Systems</span>
-                    <span>→</span>
-                </a>
-                <a href="#calculator" class="btn-secondary-glass">
-                    <span>Calculate Solar Savings & EMI</span>
-                </a>
+                <!-- Floating 3D Stat Chips -->
+                <div class="solar-3d-chip chip-top-right">
+                    <span class="chip-icon">⚡</span>
+                    <div>
+                        <strong>Up to 90%</strong>
+                        <small>Bill Savings</small>
+                    </div>
+                </div>
+
+                <div class="solar-3d-chip chip-bottom-left">
+                    <span class="chip-icon">🛡️</span>
+                    <div>
+                        <strong>25 + 5 Yrs</strong>
+                        <small>Panel + Service Warranty</small>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -868,6 +931,48 @@ document.querySelectorAll(".mobile-drawer-nav a, .mobile-drawer-cta a").forEach(
         closeMobileMenu();
     });
 });
+
+// ================= CLEAN 3D SOLAR UI INTERACTIONS (DESKTOP) =================
+(function() {
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!canHover || reducedMotion) return;
+
+    // Hero 3D Solar Panel Parallax
+    const heroSection = document.querySelector(".hero");
+    const heroSolar3D = document.getElementById("heroSolar3D");
+    if (heroSection && heroSolar3D) {
+        heroSection.addEventListener("mousemove", function(e) {
+            const rect = heroSection.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            heroSolar3D.style.transform =
+                `perspective(1100px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
+        });
+        heroSection.addEventListener("mouseleave", function() {
+            heroSolar3D.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg)";
+        });
+    }
+
+    // Subtle 3D Tilt + Specular Sheen for Product, Tech, and Project Cards
+    const tiltCards = document.querySelectorAll(".waaree-card, .tech-card, .project-thumb-card, .subsidy-card-badge");
+    tiltCards.forEach(function(card) {
+        card.addEventListener("mousemove", function(e) {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const rotX = (0.5 - y) * 7;
+            const rotY = (x - 0.5) * 8;
+            card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+            card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+            card.style.transform =
+                `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+        });
+        card.addEventListener("mouseleave", function() {
+            card.style.transform = "";
+        });
+    });
+})();
 </script>
 
 </body>

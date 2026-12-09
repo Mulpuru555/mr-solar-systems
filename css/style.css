@@ -589,10 +589,381 @@ body {
 }
 
 .hero-container {
-  max-width: 1040px;
+  max-width: 1320px;
+  width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 2;
+}
+
+.hero-grid-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 44px;
+  text-align: left;
+}
+
+.hero-content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-content-col .hero-glass-card {
+  text-align: left;
+  width: 100%;
+}
+
+.hero-content-col .hero-glass-card p {
+  margin: 0 0 26px;
+}
+
+.hero-content-col .hero-cta-group {
+  justify-content: flex-start;
+}
+
+/* 3D Solar Ambient Orb & Perspective Grid */
+.hero-solar-orb {
+  position: absolute;
+  top: -80px;
+  right: 8%;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.solar-orb-core {
+  position: absolute;
+  inset: 95px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.42) 0%, rgba(245, 158, 11, 0.14) 55%, transparent 75%);
+  filter: blur(18px);
+  animation: sunCorePulse 6s ease-in-out infinite alternate;
+}
+
+.solar-orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(251, 191, 36, 0.18);
+}
+
+.solar-orb-ring-1 {
+  inset: 40px;
+  animation: orbitSpin 36s linear infinite;
+}
+
+.solar-orb-ring-2 {
+  inset: 0;
+  border-color: rgba(56, 189, 248, 0.14);
+  animation: orbitSpin 54s linear infinite reverse;
+}
+
+@keyframes sunCorePulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-3d-grid {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -40px;
+  height: 240px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 85%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fbbf24, #f59e0b);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: floatMote 9s ease-in-out infinite;
+}
+
+.hero-particles span:nth-child(1) { left: 12%; bottom: 18%; animation-delay: 0s; }
+.hero-particles span:nth-child(2) { left: 28%; bottom: 12%; animation-delay: 2s; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+.hero-particles span:nth-child(3) { left: 52%; bottom: 20%; animation-delay: 4s; }
+.hero-particles span:nth-child(4) { left: 68%; bottom: 14%; animation-delay: 1.5s; background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+.hero-particles span:nth-child(5) { left: 82%; bottom: 24%; animation-delay: 3.5s; }
+.hero-particles span:nth-child(6) { left: 90%; bottom: 10%; animation-delay: 5.5s; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+
+@keyframes floatMote {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.75; }
+  75% { opacity: 0.45; }
+  100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
+}
+
+/* ==========================================================
+   3D INTERACTIVE SOLAR PANEL ARRAY (HERO RIGHT)
+   ========================================================== */
+
+.hero-visual-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.solar-3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 18px;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+.solar-3d-sun {
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a 0%, #f59e0b 55%, rgba(245, 158, 11, 0.2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 36px rgba(245, 158, 11, 0.75), 0 0 70px rgba(251, 191, 36, 0.35);
+  transform: translateZ(45px);
+  z-index: 4;
+  animation: floatChip 4.5s ease-in-out infinite alternate;
+}
+
+.sun-core {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.sun-pulse {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 191, 36, 0.45);
+  animation: sunRingPulse 2.8s ease-out infinite;
+}
+
+@keyframes sunRingPulse {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.solar-3d-panel {
+  position: relative;
+  background: linear-gradient(145deg, #0b1e48 0%, #05102b 55%, #020818 100%);
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(56, 189, 248, 0.25) inset,
+    0 0 40px rgba(30, 64, 175, 0.45);
+  transform: rotateX(12deg) rotateY(-12deg);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.solar-3d-stage:hover .solar-3d-panel {
+  transform: rotateX(6deg) rotateY(-6deg) translateY(-4px);
+  box-shadow:
+    0 36px 70px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(56, 189, 248, 0.45) inset,
+    0 0 55px rgba(56, 189, 248, 0.35);
+}
+
+.panel-frame-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.panel-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 9.5px;
+}
+
+.panel-live-dot i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  display: inline-block;
+}
+
+.panel-cells-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  padding: 10px;
+  background: rgba(2, 6, 23, 0.75);
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.solar-cell {
+  height: 54px;
+  border-radius: 5px;
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(15, 23, 42, 0.9) 50%, rgba(30, 64, 175, 0.35) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.solar-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 9px,
+    rgba(148, 163, 184, 0.12) 9px,
+    rgba(148, 163, 184, 0.12) 10px
+  );
+}
+
+.panel-sun-sweep {
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    rgba(251, 191, 36, 0.18),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: solarSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes solarSheen {
+  0%, 35% { left: -70%; }
+  70%, 100% { left: 135%; }
+}
+
+.panel-frame-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-frame-bottom small {
+  display: block;
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.panel-frame-bottom strong {
+  font-size: 13px;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Floating 3D Stat Chips */
+.solar-3d-chip {
+  position: absolute;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transform: translateZ(50px);
+  z-index: 5;
+}
+
+.solar-3d-chip .chip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(0, 168, 82, 0.18);
+  border: 1px solid rgba(0, 168, 82, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.solar-3d-chip strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.solar-3d-chip small {
+  display: block;
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.chip-top-right {
+  top: 6px;
+  left: -8px;
+  animation: floatChip 5s ease-in-out infinite alternate;
+}
+
+.chip-bottom-left {
+  bottom: 4px;
+  right: -6px;
+  animation: floatChip 5.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatChip {
+  0% { transform: translateZ(45px) translateY(0px); }
+  100% { transform: translateZ(45px) translateY(-7px); }
 }
 
 .hero-subtag {
@@ -1899,11 +2270,127 @@ section {
 }
 
 /* ==========================================================
+   CLEAN 3D SOLAR CARD DEPTH & SPECULAR EFFECTS
+   ========================================================== */
+
+.waaree-card,
+.tech-card,
+.project-thumb-card,
+.subsidy-card-badge {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.waaree-card::after,
+.tech-card::after,
+.project-thumb-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 3;
+}
+
+.waaree-card:hover::after,
+.tech-card:hover::after,
+.project-thumb-card:hover::after {
+  opacity: 1;
+}
+
+.waaree-badge,
+.tech-badge-overlay {
+  transform: translateZ(20px);
+}
+
+.metric-item {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease;
+}
+
+.metric-item:hover {
+  transform: translateY(-4px);
+}
+
+.metric-item:hover .metric-icon-wrap {
+  box-shadow: 0 8px 20px rgba(0, 168, 82, 0.25);
+  transform: scale(1.06);
+  transition: var(--transition);
+}
+
+.btn-3d-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-3d-shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: btnSweep 4.5s ease-in-out infinite;
+}
+
+@keyframes btnSweep {
+  0%, 55% { left: -100%; }
+  85%, 100% { left: 150%; }
+}
+
+.calc-box,
+.lead-card-box {
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-orb-ring,
+  .solar-orb-core,
+  .sun-pulse,
+  .panel-sun-sweep,
+  .solar-3d-chip,
+  .solar-3d-sun,
+  .hero-particles span,
+  .btn-3d-shine::before {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
    RESPONSIVE DESIGN (Tablets & Mobile Phones)
    ========================================================== */
 
 /* Tablet Landscape & Laptops (<= 1024px) */
 @media (max-width: 1024px) {
+  .hero-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    text-align: center;
+  }
+  .hero-content-col {
+    align-items: center;
+  }
+  .hero-content-col .hero-glass-card {
+    text-align: center;
+  }
+  .hero-content-col .hero-glass-card p {
+    margin: 0 auto 24px;
+  }
+  .hero-content-col .hero-cta-group {
+    justify-content: center;
+  }
+  .solar-3d-stage {
+    max-width: 400px;
+  }
   .products-split-layout {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -2046,6 +2533,59 @@ section {
     padding: 13px 20px;
     font-size: 14px;
     text-align: center;
+  }
+
+  /* 3D Solar Array Mobile Fit */
+  .hero-solar-orb {
+    width: 220px;
+    height: 220px;
+    top: -40px;
+    right: -30px;
+  }
+  .solar-3d-stage {
+    max-width: 340px;
+    padding: 20px 8px;
+  }
+  .solar-3d-panel {
+    transform: rotateX(8deg) rotateY(-6deg);
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .solar-cell {
+    height: 40px;
+  }
+  .solar-3d-sun {
+    width: 52px;
+    height: 52px;
+    top: -4px;
+    right: 6px;
+  }
+  .sun-core {
+    font-size: 22px;
+  }
+  .solar-3d-chip {
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+  .solar-3d-chip .chip-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  .solar-3d-chip strong {
+    font-size: 11.5px;
+  }
+  .solar-3d-chip small {
+    font-size: 9.5px;
+  }
+  .chip-top-right {
+    top: 4px;
+    left: 4px;
+  }
+  .chip-bottom-left {
+    bottom: 2px;
+    right: 4px;
   }
 
   /* Metrics Grid */
