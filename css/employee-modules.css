@@ -234,3 +234,55 @@
 .timelineText { font-size: 13px; color: white; }
 .timelineMeta { font-size: 11px; color: #8a97a6; margin-top: 2px; }
 .timelineEmpty { color: #7c8794; font-size: 13px; }
+
+/* Bright Solar Bento SaaS Contrast Overrides */
+#globalSearchInput {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+#notifBellBtn {
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.searchResultsPanel,
+.notifDropdown {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+}
+.searchResultsPanel div,
+.notifItem {
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+.notifItem.unread {
+  background: #fff7ed;
+  color: #0f172a;
+}
+.subTabBtn {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.subTabBtn.active {
+  background: #f97316;
+  color: #ffffff;
+  border-color: #f97316;
+}
+.holidayList li {
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+.docItem {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.timelineText {
+  color: #0f172a;
+}

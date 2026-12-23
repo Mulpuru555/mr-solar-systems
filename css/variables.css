@@ -5,24 +5,25 @@
    ============================================== */
 
 :root {
-  /* Brand colors (matched to existing style.css palette) */
-  --mrs-orange: #ff9800;
-  --mrs-orange-dark: #e67e00;
-  --mrs-navy: #0b1c2d;
-  --mrs-navy-light: #14283d;
+  /* Brand colors (Bright Solar Bento SaaS Theme) */
+  --mrs-orange: #f97316;
+  --mrs-orange-dark: #ea580c;
+  --mrs-navy: #0f172a;
+  --mrs-navy-light: #1e293b;
   --mrs-black: #0a0a0a;
 
   /* Semantic colors */
-  --mrs-success: #2ecc71;
-  --mrs-error: #ff5252;
-  --mrs-warning: #ffb300;
+  --mrs-success: #10b981;
+  --mrs-error: #ef4444;
+  --mrs-warning: #f59e0b;
   --mrs-text-light: #ffffff;
-  --mrs-text-muted: #b7c2cc;
-  --mrs-text-dark: #222222;
+  --mrs-text-muted: #64748b;
+  --mrs-text-dark: #0f172a;
 
   /* Surfaces */
-  --mrs-glass-bg: rgba(255, 255, 255, 0.06);
-  --mrs-glass-border: rgba(255, 255, 255, 0.14);
+  --mrs-bg-canvas: #f3f5f8;
+  --mrs-glass-bg: #ffffff;
+  --mrs-glass-border: #e2e8f0;
 
   /* Typography */
   --mrs-font: 'Montserrat', sans-serif;
@@ -35,9 +36,9 @@
   --mrs-space-xl: 40px;
 
   /* Radius / shadow */
-  --mrs-radius: 14px;
-  --mrs-radius-sm: 8px;
-  --mrs-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --mrs-radius: 20px;
+  --mrs-radius-sm: 10px;
+  --mrs-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 
   /* Motion */
   --mrs-transition: 0.25s ease;

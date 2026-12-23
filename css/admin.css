@@ -5,13 +5,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap');
 
 :root {
-  --solar-gold: #f59e0b;
-  --solar-amber: #fbbf24;
-  --solar-flare: #ff7a00;
-  --solar-cyan: #38bdf8;
-  --solar-dark: #030712;
-  --solar-card-bg: rgba(11, 19, 43, 0.85);
-  --solar-glass-border: rgba(245, 158, 11, 0.2);
+  --solar-gold: #f97316;
+  --solar-amber: #ea580c;
+  --solar-flare: #f97316;
+  --solar-cyan: #2563eb;
+  --solar-dark: #f3f5f8;
+  --solar-card-bg: #ffffff;
+  --solar-glass-border: #e2e8f0;
 }
 
 * {
@@ -21,9 +21,9 @@
 body {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
-  background: radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.12) 0%, rgba(14, 165, 233, 0.06) 40%, #030712 100%);
-  background-color: #030712;
-  color: #f8fafc;
+  background: #f3f5f8;
+  background-color: #f3f5f8;
+  color: #0f172a;
   display: flex;
   min-height: 100vh;
   line-height: 1.6;
@@ -31,23 +31,23 @@ body {
 
 .sidebar {
   width: 260px;
-  background: rgba(3, 7, 18, 0.95);
+  background: #ffffff;
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--solar-glass-border);
+  border-right: 1px solid #e2e8f0;
   flex-shrink: 0;
   overflow-y: auto;
-  backdrop-filter: blur(16px);
+  box-shadow: 4px 0 20px rgba(15, 23, 42, 0.03);
 }
 
 .sidebar h3 {
   font-family: 'Outfit', sans-serif;
-  color: var(--solar-amber);
+  color: #0f172a;
   margin-bottom: 24px;
   font-size: 18px;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -56,12 +56,12 @@ body {
 .sidebar button {
   background: transparent;
   border: 1px solid transparent;
-  color: #94a3b8;
+  color: #475569;
   text-align: left;
   padding: 10px 14px;
   margin-bottom: 6px;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -72,15 +72,15 @@ body {
 }
 
 .sidebar button:hover, .sidebar button.active {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 191, 36, 0.08));
-  border-color: var(--solar-amber);
-  color: var(--solar-amber);
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #ea580c;
   transform: translateX(3px);
 }
 
 .sidebarDivider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: #e2e8f0;
   margin: 12px 0;
 }
 
@@ -105,9 +105,7 @@ body {
   margin: 0;
   font-size: 24px;
   font-weight: 800;
-  background: linear-gradient(135deg, #ffffff 40%, #fbbf24 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #0f172a;
 }
 
 .header button {
@@ -136,25 +134,24 @@ body {
 }
 
 .summary-card {
-  background: var(--solar-card-bg);
-  border: 1px solid var(--solar-glass-border);
-  backdrop-filter: blur(14px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: 18px;
   flex: 1;
   min-width: 190px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .summary-card:hover {
   transform: translateY(-3px);
-  border-color: var(--solar-amber);
+  border-color: #fdba74;
 }
 
 .summary-card h4 {
   margin: 0 0 8px;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -166,7 +163,7 @@ body {
   font-family: 'Outfit', sans-serif;
   font-size: 26px;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .section {
@@ -190,38 +187,39 @@ table {
 }
 
 th {
-  background: #060d1f;
-  color: var(--solar-cyan);
+  background: #f8fafc;
+  color: #0f172a;
   font-weight: 700;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 12px 14px;
   text-align: left;
-  border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 2px solid #e2e8f0;
 }
 
 td {
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid #f1f5f9;
   font-size: 13px;
+  color: #334155;
 }
 
 tr:hover td {
-  background: rgba(245, 158, 11, 0.04);
+  background: #fff7ed;
 }
 
 input, select, textarea {
   padding: 10px 14px;
-  background: rgba(15, 23, 42, 0.85) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
-  border-radius: 8px;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 10px;
   font-size: 13px;
 }
 
 input:focus, select:focus, textarea:focus {
-  border-color: var(--solar-amber) !important;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
   outline: none;
 }

@@ -124,17 +124,15 @@ body.mrs-login-body {
   justify-content: center;
   align-items: center;
   padding: var(--mrs-space-lg);
-  background: #0d1117;
+  background: var(--mrs-bg-canvas);
   min-height: 100vh;
 }
 
 .mrs-login-card {
   width: 100%;
-  max-width: 380px;
-  background: var(--mrs-glass-bg);
-  border: 1px solid var(--mrs-glass-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  max-width: 400px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: var(--mrs-radius);
   box-shadow: var(--mrs-shadow);
   padding: var(--mrs-space-xl) var(--mrs-space-lg);
@@ -142,8 +140,9 @@ body.mrs-login-body {
 }
 
 .mrs-login-card h2 {
-  color: var(--mrs-text-light);
-  font-size: 22px;
+  color: var(--mrs-text-dark);
+  font-size: 23px;
+  font-weight: 800;
   margin: 0 0 4px;
 }
 
@@ -160,7 +159,8 @@ body.mrs-login-body {
 .mrs-field label {
   display: block;
   font-size: 12px;
-  color: var(--mrs-text-muted);
+  font-weight: 700;
+  color: #334155;
   margin-bottom: 6px;
   letter-spacing: 0.02em;
 }
@@ -173,20 +173,21 @@ body.mrs-login-body {
   width: 100%;
   padding: 12px 14px;
   border-radius: var(--mrs-radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--mrs-text-light);
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--mrs-text-dark);
   font-size: 14px;
   font-family: var(--mrs-font);
   transition: border-color var(--mrs-transition), box-shadow var(--mrs-transition);
 }
 
-.mrs-input-wrap input::placeholder { color: rgba(255,255,255,0.35); }
+.mrs-input-wrap input::placeholder { color: #94a3b8; }
 
 .mrs-input-wrap input:focus {
   outline: none;
+  background: #ffffff;
   border-color: var(--mrs-orange);
-  box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.18);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
 }
 
 .mrs-input-wrap input.mrs-input-invalid {
@@ -242,7 +243,7 @@ body.mrs-login-body {
   border: none;
   border-radius: var(--mrs-radius-sm);
   background: linear-gradient(135deg, var(--mrs-orange), var(--mrs-orange-dark));
-  color: #111;
+  color: #ffffff;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
@@ -253,7 +254,7 @@ body.mrs-login-body {
   transition: transform var(--mrs-transition), box-shadow var(--mrs-transition);
 }
 
-.mrs-login-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,152,0,0.35); }
+.mrs-login-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35); }
 .mrs-login-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
 .mrs-login-msg {
@@ -266,16 +267,16 @@ body.mrs-login-body {
 
 .mrs-login-msg.mrs-msg-error {
   display: block;
-  background: rgba(255, 82, 82, 0.12);
-  border: 1px solid rgba(255, 82, 82, 0.4);
-  color: #ff8a8a;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
 }
 
 .mrs-login-msg.mrs-msg-success {
   display: block;
-  background: rgba(46, 204, 113, 0.12);
-  border: 1px solid rgba(46, 204, 113, 0.4);
-  color: #6fe3a1;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
 }
 
 .mrs-login-back {

@@ -17,15 +17,16 @@
 }
 
 .widgetCard {
-  background: #1a1a1a;
-  border: 1px solid rgba(255,140,0,0.25);
-  border-radius: 12px;
-  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 .widgetCard h4 {
   margin: 0 0 8px;
-  color: #cfd8e3;
+  color: #64748b;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -33,7 +34,7 @@
 
 .widgetCard h2 {
   margin: 0;
-  color: #ff8c00;
+  color: #f97316;
   font-size: 26px;
 }
 
@@ -77,20 +78,20 @@ textarea {
   border-radius: 20px;
   font-size: 11px;
   text-transform: capitalize;
-  background: rgba(255,255,255,0.08);
-  color: #cfd8e3;
+  background: #f1f5f9;
+  color: #334155;
 }
-.roleBadge.admin { background: rgba(255,82,82,0.15); color: #ff8a8a; }
-.roleBadge.manager { background: rgba(9,132,227,0.15); color: #63b3ed; }
-.roleBadge.employee { background: rgba(46,204,113,0.15); color: #6fe3a1; }
+.roleBadge.admin { background: #fef2f2; color: #dc2626; }
+.roleBadge.manager { background: #eff6ff; color: #2563eb; }
+.roleBadge.employee { background: #ecfdf5; color: #059669; }
 
 .statusBadge {
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 11px;
 }
-.statusBadge.active { background: rgba(46,204,113,0.15); color: #6fe3a1; }
-.statusBadge.blocked { background: rgba(255,82,82,0.15); color: #ff8a8a; }
+.statusBadge.active { background: #ecfdf5; color: #059669; }
+.statusBadge.blocked { background: #fef2f2; color: #dc2626; }
 
 .miniInput {
   width: 90px;
