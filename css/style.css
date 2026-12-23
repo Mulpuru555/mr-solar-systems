@@ -110,7 +110,7 @@ body {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  padding: 12px 4%;
+  padding: 10px 2.5%;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -126,20 +126,20 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
-  gap: 16px;
+  gap: 10px;
 }
 
 .brand-wrapper {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .mr-logo {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid rgba(245, 158, 11, 0.6);
@@ -158,9 +158,9 @@ body {
 }
 
 .brand-title {
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   color: #0f172a;
   line-height: 1.15;
   white-space: nowrap;
@@ -171,12 +171,12 @@ body {
 }
 
 .dealer-text {
-  font-size: 10.5px;
+  font-size: 9.5px;
   color: #64748b;
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   text-transform: uppercase;
-  margin-top: 3px;
+  margin-top: 2px;
   white-space: nowrap;
 }
 
@@ -192,18 +192,18 @@ body {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
+  gap: 6px;
+  flex-shrink: 1;
 }
 
 .nav-menu a {
   color: #334155;
   text-decoration: none;
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 12.5px;
   white-space: nowrap;
   transition: var(--transition);
-  padding: 6px 8px;
+  padding: 6px 7px;
   border-radius: 20px;
   position: relative;
 }
@@ -220,7 +220,7 @@ body {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
@@ -228,13 +228,13 @@ body {
   background: var(--accent-green);
   color: #ffffff !important;
   font-weight: 700;
-  font-size: 13px;
-  padding: 8px 16px;
+  font-size: 12px;
+  padding: 7px 13px;
   border-radius: var(--radius-pill);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
   box-shadow: 0 4px 14px rgba(249, 115, 22, 0.32);
   transition: var(--transition);
@@ -249,16 +249,16 @@ body {
 .login-btn {
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
-  padding: 8px 16px;
+  padding: 7px 13px;
   border-radius: var(--radius-pill);
   color: #0f172a !important;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
   transition: var(--transition);
 }
@@ -722,11 +722,8 @@ body {
   position: relative;
   width: 100%;
   max-width: 450px;
-  padding: 32px 22px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 26px;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+  padding: 26px 18px 34px;
+  background: transparent;
   transform-style: preserve-3d;
   transition: transform 0.25s ease-out;
 }
@@ -743,7 +740,7 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 0 36px rgba(245, 158, 11, 0.75), 0 0 70px rgba(251, 191, 36, 0.35);
-  transform: translateZ(45px);
+  transform: translateZ(65px);
   z-index: 4;
   animation: floatChip 4.5s ease-in-out infinite alternate;
 }
@@ -773,21 +770,21 @@ body {
   border-radius: 20px;
   padding: 16px;
   box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.65),
+    0 30px 60px rgba(15, 23, 42, 0.32),
     0 0 0 1px rgba(56, 189, 248, 0.25) inset,
-    0 0 40px rgba(30, 64, 175, 0.45);
-  transform: rotateX(12deg) rotateY(-12deg);
+    0 0 40px rgba(30, 64, 175, 0.28);
+  transform: translateZ(30px) rotateX(10deg) rotateY(-10deg);
   transform-style: preserve-3d;
   overflow: hidden;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .solar-3d-stage:hover .solar-3d-panel {
-  transform: rotateX(6deg) rotateY(-6deg) translateY(-4px);
+  transform: translateZ(36px) rotateX(5deg) rotateY(-5deg) translateY(-4px);
   box-shadow:
-    0 36px 70px rgba(0, 0, 0, 0.7),
+    0 36px 70px rgba(15, 23, 42, 0.38),
     0 0 0 1px rgba(56, 189, 248, 0.45) inset,
-    0 0 55px rgba(56, 189, 248, 0.35);
+    0 0 55px rgba(56, 189, 248, 0.3);
 }
 
 .panel-frame-top {
@@ -947,20 +944,20 @@ body {
 }
 
 .chip-top-right {
-  top: 6px;
-  left: -8px;
+  top: 4px;
+  left: -6px;
   animation: floatChip 5s ease-in-out infinite alternate;
 }
 
 .chip-bottom-left {
-  bottom: 4px;
-  right: -6px;
+  bottom: -6px;
+  right: 4px;
   animation: floatChip 5.5s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes floatChip {
-  0% { transform: translateZ(45px) translateY(0px); }
-  100% { transform: translateZ(45px) translateY(-7px); }
+  0% { transform: translateZ(75px) translateY(0px); }
+  100% { transform: translateZ(75px) translateY(-7px); }
 }
 
 .hero-subtag {
@@ -3354,8 +3351,8 @@ section {
   }
 }
 
-/* Tablet Portrait & Large Phones (<= 900px) */
-@media (max-width: 900px) {
+/* Small Laptops, Tablet Portrait & Large Phones (<= 1120px) */
+@media (max-width: 1120px) {
   .nav-menu {
     display: none;
   }
