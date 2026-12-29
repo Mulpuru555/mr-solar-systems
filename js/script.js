@@ -164,29 +164,43 @@ let currentIndex = 0;
 let slideInterval;
 
 const residentialImages = [
-    "assets/images/res1.jpeg",
-    "assets/images/res2.jpeg",
-    "assets/images/res3.jpeg",
-    "assets/images/res4.jpeg",
-    "assets/images/res6.jpeg",
-    "assets/images/res11.jpeg",
-    "assets/images/res12.jpeg",
-    "assets/images/res13.jpeg",
-    "assets/images/res14.jpeg",
-    "assets/images/res16.jpeg",
-    "assets/images/res17.jpeg",
-    "assets/images/res18.jpeg",
-    "assets/images/res19.jpeg",
-    "assets/images/res20.jpeg",
-    "assets/images/res21.jpeg",
-    "assets/images/res22.jpeg",
-    "assets/images/res24.jpeg",
-    "assets/images/res25.jpeg"
+    { src: "assets/images/res1.jpeg", caption: "5 kW Tata Power Solar Rooftop • Tenali, AP" },
+    { src: "assets/images/res2.jpeg", caption: "3 kW PM Surya Ghar DCR System • Tenali, AP" },
+    { src: "assets/images/res3.jpeg", caption: "5 kW Elevated HDG Structure • Guntur, AP" },
+    { src: "assets/images/res4.jpeg", caption: "3 kW Residential Bifacial Plant • Bapatla, AP" },
+    { src: "assets/images/res6.jpeg", caption: "5 kW Tata Dual-Glass System • Vijayawada, AP" },
+    { src: "assets/images/res11.jpeg", caption: "10 kW Commercial Bifacial Plant • Bapatla, AP" },
+    { src: "assets/images/res12.jpeg", caption: "3 kW Waaree DCR Rooftop • Tenali, AP" },
+    { src: "assets/images/res13.jpeg", caption: "3 kW Govt Subsidy Installation • Repalle, AP" },
+    { src: "assets/images/res14.jpeg", caption: "Smart Inverter & ACDB/DCDB Setup • Tenali, AP" },
+    { src: "assets/images/res16.jpeg", caption: "5 kW High-Rise Elevated Solar • Guntur, AP" },
+    { src: "assets/images/res17.jpeg", caption: "4 kW Residential Net-Metered • Chirala, AP" },
+    { src: "assets/images/res18.jpeg", caption: "3 kW Tata Power Solar Kit • Repalle, AP" },
+    { src: "assets/images/res19.jpeg", caption: "6 kW Dual-Glass Home System • Vijayawada, AP" },
+    { src: "assets/images/res20.jpeg", caption: "20 kW High-Yield TOPCon Plant • Chirala, AP" },
+    { src: "assets/images/res21.jpeg", caption: "5 kW Waaree N-Type TOPCon • Tenali, AP" },
+    { src: "assets/images/res22.jpeg", caption: "APCPDCL Bi-Directional Net-Meter • Tenali, AP" },
+    { src: "assets/images/res24.jpeg", caption: "3 kW PM Surya Ghar Rooftop • Bapatla, AP" },
+    { src: "assets/images/res25.jpeg", caption: "5 kW Coastal Wind-Rated HDG • Repalle, AP" }
 ];
 
 const commercialImages = [];
 
-window.openGallery = function(type) {
+function renderGallerySlide() {
+    const item = currentGallery[currentIndex];
+    const image = document.getElementById("galleryImage");
+    const captionEl = document.getElementById("galleryCaption");
+    if (!item || !image) return;
+    const src = typeof item === "string" ? item : item.src;
+    const cap = typeof item === "string" ? "" : item.caption;
+    image.src = src;
+    if (captionEl) {
+        captionEl.textContent = cap ? `${cap} (${currentIndex + 1} / ${currentGallery.length})` : "";
+        captionEl.style.display = cap ? "block" : "none";
+    }
+}
+
+window.openGallery = function(type, startIdx) {
     const overlay = document.getElementById("galleryOverlay");
     const image = document.getElementById("galleryImage");
     const comingSoon = document.getElementById("comingSoonText");
@@ -206,10 +220,10 @@ window.openGallery = function(type) {
 
     comingSoon.style.display = "none";
     image.style.display = "block";
-    controls.style.display = "block";
+    controls.style.display = "flex";
 
-    currentIndex = 0;
-    image.src = currentGallery[currentIndex];
+    currentIndex = typeof startIdx === "number" && startIdx >= 0 && startIdx < currentGallery.length ? startIdx : 0;
+    renderGallerySlide();
     startAutoSlide();
 };
 
@@ -223,7 +237,7 @@ window.nextImage = function() {
     stopAutoSlide();
 
     currentIndex = (currentIndex + 1) % currentGallery.length;
-    document.getElementById("galleryImage").src = currentGallery[currentIndex];
+    renderGallerySlide();
 
     startAutoSlide();
 };
@@ -233,7 +247,7 @@ window.prevImage = function() {
     stopAutoSlide();
 
     currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
-    document.getElementById("galleryImage").src = currentGallery[currentIndex];
+    renderGallerySlide();
 
     startAutoSlide();
 };

@@ -330,8 +330,20 @@
     </div>
 </div>
 
-<!-- "BY PRODUCT" SECTION (Waaree Interactive Split Card Layout) -->
+<!-- "BY PRODUCT" SECTION (Tabbed Mobile-First Bento Hub) -->
 <section id="systems" class="products-showcase">
+    <div class="bento-hub-header">
+        <span class="section-tag">Tier-1 Solar Solutions</span>
+        <h2 class="section-title">Tata Power Solar &amp; Waaree Systems</h2>
+        <p class="section-desc">Switch tabs below to explore residential kits, system types, or commercial ROI without endless scrolling.</p>
+        <div class="bento-tabs-bar" data-tab-group="solutions">
+            <button type="button" class="bento-tab-btn active" data-tab-target="sol-products">☀️ Product Series</button>
+            <button type="button" class="bento-tab-btn" data-tab-target="sol-types">🔋 System Types</button>
+            <button type="button" class="bento-tab-btn" data-tab-target="sol-commercial">🏢 Commercial ROI</button>
+        </div>
+    </div>
+
+    <div class="bento-tab-pane active" id="sol-products" data-tab-group="solutions">
     <div class="products-split-layout">
         <!-- Sticky Sidebar Description -->
         <div class="products-sidebar">
@@ -438,9 +450,10 @@
             </div>
         </div>
     </div>
+    </div>
 
     <!-- SOLAR SYSTEM TYPES (On-Grid, Hybrid, Off-Grid, Agri Pumps) -->
-    <div class="system-types-wrap">
+    <div class="system-types-wrap bento-tab-pane" id="sol-types" data-tab-group="solutions">
         <div class="system-types-head">
             <span class="section-tag">Every Need Covered</span>
             <h3>Solar Solutions for Homes, Businesses &amp; Farms</h3>
@@ -470,7 +483,7 @@
     </div>
 
     <!-- DEDICATED COMMERCIAL & INDUSTRIAL ROI BANNER -->
-    <div id="commercial" class="commercial-roi-banner">
+    <div id="commercial" class="commercial-roi-banner bento-tab-pane" data-tab-group="solutions" data-tab-id="sol-commercial">
         <div class="commercial-roi-content">
             <span class="commercial-tag">Commercial, Industrial &amp; Institutional Solar</span>
             <h3>Built for Hospitals, Schools, Cold Storages, Rice Mills &amp; Showrooms</h3>
@@ -593,6 +606,31 @@
         </div>
     </div>
 
+    <!-- ELEVATED VS STANDARD ROOF + BALANCE OF SYSTEM SAFETY STRIP -->
+    <div class="roof-safety-grid">
+        <div class="roof-option-card">
+            <span class="roof-badge">Most Popular in Tenali</span>
+            <h3>🏗️ High-Rise Elevated vs. Standard Structure</h3>
+            <p>Still want to walk, dry clothes, or use your terrace freely? Choose our <strong>8–10 ft Elevated HDG Structure</strong> (walkable shade underneath) or compact <strong>Standard Low-Rise</strong>.</p>
+            <div class="roof-pills-row">
+                <span>✓ Walkable Terrace Space</span>
+                <span>✓ Extra Cooling Shade</span>
+                <span>✓ Zero Roof Leakage</span>
+            </div>
+        </div>
+
+        <div class="roof-option-card">
+            <span class="roof-badge">Zero-Compromise Safety</span>
+            <h3>⚡ Balance-of-System Protection</h3>
+            <p>We never cut corners on wiring or safety gear — every installation includes certified protection components:</p>
+            <div class="roof-pills-row">
+                <span>⚡ DCDB &amp; ACDB Surge</span>
+                <span>🔌 Pure Copper Earthing</span>
+                <span>🌩️ Class-I Lightning Arrestor</span>
+            </div>
+        </div>
+    </div>
+
     <!-- 5-YEAR M.R SOLAR SERVICE WARRANTY & CARE PROMISE -->
     <div class="service-care-strip">
         <div class="service-care-head">
@@ -660,11 +698,16 @@
         <p class="section-desc">
             Calculate your estimated rooftop solar generation, monthly bill reduction, government subsidy, and low-cost monthly EMI options.
         </p>
+        <div class="bento-tabs-bar" data-tab-group="tools">
+            <button type="button" class="bento-tab-btn active" data-tab-target="tool-savings">☀️ Savings &amp; Units</button>
+            <button type="button" class="bento-tab-btn" data-tab-target="tool-emi">💳 EMI Calculator</button>
+            <button type="button" class="bento-tab-btn" data-tab-target="tool-compare">📋 Size &amp; Appliances</button>
+        </div>
     </div>
 
-    <div class="calc-grid">
+    <div class="calc-grid calc-tabbed-grid">
         <!-- Box 1: Solar Savings Estimator -->
-        <div class="calc-box">
+        <div class="calc-box bento-tab-pane active" id="tool-savings" data-tab-group="tools">
             <h3><span>☀️</span> Solar Savings & Subsidy Estimator</h3>
             <div class="calc-subtitle">Move the slider to match your average monthly electricity bill.</div>
 
@@ -701,7 +744,7 @@
         </div>
 
         <!-- Box 2: Monthly EMI Calculator -->
-        <div class="calc-box">
+        <div class="calc-box bento-tab-pane" id="tool-emi" data-tab-group="tools">
             <h3><span>💳</span> Monthly EMI Finance Calculator</h3>
             <div class="calc-subtitle">Easy financing available through leading nationalized banks & NBFC partners.</div>
 
@@ -736,7 +779,7 @@
     </div>
 
     <!-- Quick System Size Comparison Table -->
-    <div class="size-compare-box">
+    <div class="size-compare-box bento-tab-pane" id="tool-compare" data-tab-group="tools">
         <div class="size-compare-head">
             <h3>Which Solar System Fits Your Home &amp; What Can It Run?</h3>
             <p>Quick comparison for Tata Power Solar &amp; Waaree systems based on APCPDCL electricity bills &amp; PM Surya Ghar subsidy.</p>
@@ -808,7 +851,7 @@
 
     <div class="projects-grid">
         <!-- Project 1 -->
-        <div class="project-thumb-card" onclick="openGallery('residential')">
+        <div class="project-thumb-card" onclick="openGallery('residential', 0)">
             <div class="project-thumb-img-wrap">
                 <img src="assets/images/res1.jpeg" class="project-thumb-img" alt="Residential Solar Plant in Tenali">
             </div>
@@ -823,7 +866,7 @@
         </div>
 
         <!-- Project 2 -->
-        <div class="project-thumb-card" onclick="openGallery('residential')">
+        <div class="project-thumb-card" onclick="openGallery('residential', 5)">
             <div class="project-thumb-img-wrap">
                 <img src="assets/images/res11.jpeg" class="project-thumb-img" alt="Commercial Solar Installation in Bapatla">
             </div>
@@ -838,7 +881,7 @@
         </div>
 
         <!-- Project 3 -->
-        <div class="project-thumb-card" onclick="openGallery('residential')">
+        <div class="project-thumb-card" onclick="openGallery('residential', 7)">
             <div class="project-thumb-img-wrap">
                 <img src="assets/images/res13.jpeg" class="project-thumb-img" alt="PM Surya Ghar 3kW in Repalle">
             </div>
@@ -853,7 +896,7 @@
         </div>
 
         <!-- Project 4 -->
-        <div class="project-thumb-card" onclick="openGallery('residential')">
+        <div class="project-thumb-card" onclick="openGallery('residential', 13)">
             <div class="project-thumb-img-wrap">
                 <img src="assets/images/res20.jpeg" class="project-thumb-img" alt="Industrial Solar Rooftop in Chirala">
             </div>
@@ -1039,6 +1082,21 @@
     </div>
 </section>
 
+<!-- REFER A NEIGHBOR & EARN REWARDS CARD -->
+<section class="referral-section">
+    <div class="referral-card">
+        <div class="referral-content">
+            <span class="section-tag">500+ Happy Families</span>
+            <h3>🤝 Refer a Friend or Neighbor &amp; Earn Rewards</h3>
+            <p>Know someone in Tenali, Guntur, Vijayawada, Bapatla, Chirala, or Repalle paying high electricity bills? Introduce them to M.R Solar Systems!</p>
+        </div>
+        <a href="https://wa.me/919154777773?text=Hello%20M.R%20Solar%20Systems,%20I%20would%20like%20to%20refer%20a%20friend%20/%20neighbor%20for%20solar%20installation." target="_blank" class="btn-primary-green btn-3d-shine">
+            <span>💬 Refer on WhatsApp</span>
+            <span>→</span>
+        </a>
+    </div>
+</section>
+
 <!-- CUSTOMER FAQ SECTION -->
 <section id="faq" class="faq-section">
     <div class="section-head">
@@ -1201,14 +1259,14 @@
 
         <!-- Col 3: Branches -->
         <div class="footer-col">
-            <h4>Our Branches</h4>
+            <h4>Our Service Cities</h4>
             <ul>
-                <li><a href="#contact">📍 Tenali (Head Office)</a></li>
-                <li><a href="#contact">📍 Guntur Branch</a></li>
-                <li><a href="#contact">📍 Vijayawada Branch</a></li>
-                <li><a href="#contact">📍 Bapatla Branch</a></li>
-                <li><a href="#contact">📍 Chirala Branch</a></li>
-                <li><a href="#contact">📍 Repalle Branch</a></li>
+                <li><a href="index.html">📍 Tenali (Head Office)</a></li>
+                <li><a href="guntur.html">📍 Guntur Solar Branch</a></li>
+                <li><a href="vijayawada.html">📍 Vijayawada Solar Branch</a></li>
+                <li><a href="bapatla.html">📍 Bapatla Solar Branch</a></li>
+                <li><a href="chirala.html">📍 Chirala Solar Branch</a></li>
+                <li><a href="repalle.html">📍 Repalle Solar Branch</a></li>
             </ul>
         </div>
 
@@ -1254,6 +1312,7 @@
         <div class="gallery-view">
             <img id="galleryImage" src="" alt="Solar Project Installation">
         </div>
+        <div id="galleryCaption" class="gallery-caption"></div>
         <div id="comingSoonText" class="coming-soon-text" style="display:none;color:#94a3b8;margin-top:16px;">
             Commercial project photos will be updated soon.
         </div>
@@ -1572,6 +1631,25 @@ window.selectCommercialInquiry = function() {
     if (btnMobile) btnMobile.addEventListener("click", function() {
         applyLanguage(currentLang === "en" ? "te" : "en");
         if (typeof closeMobileMenu === "function") closeMobileMenu();
+    });
+})();
+
+// ================= MOBILE-FIRST BENTO TAB SWITCHER =================
+(function() {
+    document.querySelectorAll(".bento-tabs-bar").forEach(function(bar) {
+        const group = bar.dataset.tabGroup;
+        bar.querySelectorAll(".bento-tab-btn").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                const targetId = this.dataset.tabTarget;
+                bar.querySelectorAll(".bento-tab-btn").forEach(function(b) { b.classList.remove("active"); });
+                this.classList.add("active");
+
+                document.querySelectorAll('.bento-tab-pane[data-tab-group="' + group + '"]').forEach(function(pane) {
+                    const matches = pane.id === targetId || pane.dataset.tabId === targetId;
+                    pane.classList.toggle("active", matches);
+                });
+            });
+        });
     });
 })();
 </script>
