@@ -439,6 +439,36 @@
         </div>
     </div>
 
+    <!-- SOLAR SYSTEM TYPES (On-Grid, Hybrid, Off-Grid, Agri Pumps) -->
+    <div class="system-types-wrap">
+        <div class="system-types-head">
+            <span class="section-tag">Every Need Covered</span>
+            <h3>Solar Solutions for Homes, Businesses &amp; Farms</h3>
+        </div>
+        <div class="system-types-grid">
+            <div class="system-type-card">
+                <div class="st-icon">⚡</div>
+                <h4>On-Grid Net-Metered</h4>
+                <p>Best for homes &amp; shops with APCPDCL power. Cuts electricity bills up to 90% and qualifies for ₹78,000 PM Surya Ghar subsidy.</p>
+            </div>
+            <div class="system-type-card">
+                <div class="st-icon">🔋</div>
+                <h4>Hybrid (Solar + Battery)</h4>
+                <p>Seamless backup during power cuts plus net-metering export credits. Ideal for homes, clinics &amp; offices needing 24/7 power.</p>
+            </div>
+            <div class="system-type-card">
+                <div class="st-icon">🏡</div>
+                <h4>Off-Grid Standalone</h4>
+                <p>100% independent solar power with heavy-duty lithium/tubular battery bank for farmhouses &amp; remote locations without grid supply.</p>
+            </div>
+            <div class="system-type-card">
+                <div class="st-icon">🌾</div>
+                <h4>Agri Solar Water Pumps</h4>
+                <p>High-efficiency DC/AC solar borewell &amp; irrigation pumps for farmers across Tenali, Bapatla, Repalle, Chirala &amp; Guntur.</p>
+            </div>
+        </div>
+    </div>
+
     <!-- DEDICATED COMMERCIAL & INDUSTRIAL ROI BANNER -->
     <div id="commercial" class="commercial-roi-banner">
         <div class="commercial-roi-content">
@@ -562,6 +592,33 @@
             </div>
         </div>
     </div>
+
+    <!-- 5-YEAR M.R SOLAR SERVICE WARRANTY & CARE PROMISE -->
+    <div class="service-care-strip">
+        <div class="service-care-head">
+            <span class="service-care-badge">🛡️ Included With Every Installation</span>
+            <h3>5-Year M.R Solar Service Warranty &amp; Periodic Care</h3>
+            <p>We don't just install and disappear — our Tenali &amp; coastal AP engineering team stays with you for 5 full years.</p>
+        </div>
+        <div class="service-care-grid">
+            <div class="service-care-item">
+                <strong>🔍 Periodic Health Audits</strong>
+                <span>Scheduled inspection of panel output, DC/AC junction boxes &amp; earthing safety.</span>
+            </div>
+            <div class="service-care-item">
+                <strong>📱 Inverter &amp; App Support</strong>
+                <span>Live generation tracking setup and instant diagnostics if output ever dips.</span>
+            </div>
+            <div class="service-care-item">
+                <strong>🚿 Cleaning &amp; Upkeep Guide</strong>
+                <span>Practical dust-cleaning schedule so your panels deliver peak units all summer.</span>
+            </div>
+            <div class="service-care-item">
+                <strong>🚐 Fast Local Dispatch</strong>
+                <span>Dedicated service technicians across Tenali, Guntur, Vijayawada, Bapatla, Chirala &amp; Repalle.</span>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- PM SURYA GHAR GOVT SUBSIDY BANNER -->
@@ -622,10 +679,25 @@
             <div class="calc-result-panel">
                 <div style="font-size:13px;color:#065f46;font-weight:700;">Recommended Solar Capacity:</div>
                 <div class="calc-result-number" id="calcRecommendedSize">3 kW System</div>
-                <div style="font-size:13px;color:#065f46;margin-top:8px;">Estimated Monthly Savings: <strong id="calcMonthlySavings">₹3,200 / month</strong></div>
+                <div style="font-size:13px;color:#065f46;margin-top:8px;">Estimated Solar Generation: <strong id="calcMonthlyUnits">~360 Units / month</strong></div>
+                <div style="font-size:13px;color:#065f46;">Estimated Monthly Savings: <strong id="calcMonthlySavings">₹3,200 / month</strong></div>
                 <div style="font-size:13px;color:#065f46;">PM Surya Ghar Subsidy Benefit: <strong id="calcSubsidyAmount">₹78,000</strong></div>
+                <div class="calc-impact-row">
+                    <div class="calc-impact-pill">
+                        <small>25-YR LIFETIME SAVINGS</small>
+                        <strong id="calcLifetimeSavings">₹9.6 Lakhs+</strong>
+                    </div>
+                    <div class="calc-impact-pill">
+                        <small>ECO IMPACT</small>
+                        <strong id="calcTreesPlanted">144+ Trees</strong>
+                    </div>
+                </div>
                 <div class="calc-result-note" style="margin-top:10px;">★ Pays for itself within 3.5 to 4 years!</div>
             </div>
+
+            <button type="button" class="calc-wa-share-btn" onclick="shareCalculatorOnWhatsApp()">
+                💬 Send This Estimate on WhatsApp
+            </button>
         </div>
 
         <!-- Box 2: Monthly EMI Calculator -->
@@ -666,41 +738,53 @@
     <!-- Quick System Size Comparison Table -->
     <div class="size-compare-box">
         <div class="size-compare-head">
-            <h3>Which Solar System Fits Your Home?</h3>
-            <p>Quick comparison based on typical Andhra Pradesh electricity bills &amp; PM Surya Ghar subsidy.</p>
+            <h3>Which Solar System Fits Your Home &amp; What Can It Run?</h3>
+            <p>Quick comparison for Tata Power Solar &amp; Waaree systems based on APCPDCL electricity bills &amp; PM Surya Ghar subsidy.</p>
         </div>
         <div class="size-compare-table-wrap">
             <table class="size-compare-table">
                 <thead>
                     <tr>
                         <th>System Size</th>
-                        <th>Monthly Power Bill</th>
-                        <th>Shadow-Free Roof Area</th>
-                        <th>PM Surya Ghar Subsidy</th>
-                        <th>Est. Yearly Savings</th>
+                        <th>Monthly Units</th>
+                        <th>Appliances Supported</th>
+                        <th>Roof Area</th>
+                        <th>PM Subsidy</th>
+                        <th>Yearly Savings</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>2 kW Tata Solar</strong></td>
-                        <td>₹2,000 – ₹3,000</td>
-                        <td>~180 – 200 sq.ft</td>
+                        <td><strong>2 kW Tata / Waaree</strong></td>
+                        <td>~240 Units/mo</td>
+                        <td>Fridge, TV, Washing Machine, Fans &amp; Lights</td>
+                        <td>~180–200 sq.ft</td>
                         <td><span class="table-subsidy-pill">₹60,000</span></td>
                         <td>~₹24,000 / yr</td>
                     </tr>
                     <tr class="row-popular">
-                        <td><strong>3 kW Tata Solar</strong> <span class="popular-mini-tag">Most Popular</span></td>
-                        <td>₹3,000 – ₹5,000</td>
-                        <td>~250 – 300 sq.ft</td>
+                        <td><strong>3 kW Tata / Waaree</strong> <span class="popular-mini-tag">Most Popular</span></td>
+                        <td>~360 Units/mo</td>
+                        <td>1 AC (1.5T) + Fridge + TV + Geyser + Lights</td>
+                        <td>~250–300 sq.ft</td>
                         <td><span class="table-subsidy-pill">₹78,000 Max</span></td>
                         <td>~₹38,000 / yr</td>
                     </tr>
                     <tr>
                         <td><strong>5 kW Dual-Glass</strong></td>
-                        <td>₹5,500 – ₹9,000</td>
-                        <td>~420 – 480 sq.ft</td>
+                        <td>~600 Units/mo</td>
+                        <td>2–3 ACs + Geyser + Motor + Full Home Load</td>
+                        <td>~420–480 sq.ft</td>
                         <td><span class="table-subsidy-pill">₹78,000 Max</span></td>
                         <td>~₹65,000 / yr</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10 kW TOPCon</strong></td>
+                        <td>~1,200 Units/mo</td>
+                        <td>Clinics, Schools, Showrooms &amp; 3-Phase Loads</td>
+                        <td>~850–950 sq.ft</td>
+                        <td><span class="table-subsidy-pill">40% Tax Dep.</span></td>
+                        <td>~₹1,45,000 / yr</td>
                     </tr>
                 </tbody>
             </table>
@@ -1224,8 +1308,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const billRange = document.getElementById("billRange");
     const billDisplay = document.getElementById("billDisplay");
     const calcSize = document.getElementById("calcRecommendedSize");
+    const calcUnits = document.getElementById("calcMonthlyUnits");
     const calcSavings = document.getElementById("calcMonthlySavings");
     const calcSubsidy = document.getElementById("calcSubsidyAmount");
+    const calcLifetime = document.getElementById("calcLifetimeSavings");
+    const calcTrees = document.getElementById("calcTreesPlanted");
 
     if (billRange) {
         billRange.addEventListener("input", function() {
@@ -1253,13 +1340,28 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             const savings = Math.round(bill * 0.90);
+            const units = size * 120;
+            const lifetimeLakhs = ((savings * 12 * 25) / 100000).toFixed(1);
+            const trees = size * 48;
 
             calcSize.textContent = size + " kW System";
+            if (calcUnits) calcUnits.textContent = "~" + units.toLocaleString("en-IN") + " Units / month";
             calcSavings.textContent = "₹" + savings.toLocaleString("en-IN") + " / month";
             calcSubsidy.textContent = "₹" + subsidy.toLocaleString("en-IN");
+            if (calcLifetime) calcLifetime.textContent = "₹" + lifetimeLakhs + " Lakhs+";
+            if (calcTrees) calcTrees.textContent = trees + "+ Trees";
         });
     }
 });
+
+window.shareCalculatorOnWhatsApp = function() {
+    const bill = document.getElementById("billDisplay")?.textContent || "₹3,500 / month";
+    const size = document.getElementById("calcRecommendedSize")?.textContent || "3 kW System";
+    const units = document.getElementById("calcMonthlyUnits")?.textContent || "~360 Units / month";
+    const subsidy = document.getElementById("calcSubsidyAmount")?.textContent || "₹78,000";
+    const msg = `Hello M.R Solar Systems, I checked my solar estimate on your website:\n• Monthly Bill: ${bill}\n• Recommended: ${size} (Tata / Waaree)\n• Est. Generation: ${units}\n• Subsidy: ${subsidy}\nPlease share a quote & free rooftop survey details.`;
+    window.open("https://wa.me/919154777773?text=" + encodeURIComponent(msg), "_blank");
+};
 
 window.openLeadPopup = function() {
     const popup = document.getElementById("leadPopupOverlay");

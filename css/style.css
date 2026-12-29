@@ -3266,6 +3266,199 @@ section {
   color: #d1fae5;
 }
 
+/* ==========================================================
+   SOLAR SYSTEM TYPES (On-Grid, Hybrid, Off-Grid, Agri)
+   ========================================================== */
+
+.system-types-wrap {
+  max-width: 1280px;
+  margin: 48px auto 0;
+}
+
+.system-types-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.system-types-head h3 {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.system-types-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.system-type-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 22px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.system-type-card:hover {
+  transform: translateY(-4px);
+  border-color: #fdba74;
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.st-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.system-type-card h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-navy);
+  margin-bottom: 6px;
+}
+
+.system-type-card p {
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+/* ==========================================================
+   5-YEAR M.R SOLAR SERVICE CARE PROMISE
+   ========================================================== */
+
+.service-care-strip {
+  max-width: 1240px;
+  margin: 40px auto 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.service-care-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.service-care-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.service-care-head h3 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.service-care-head p {
+  font-size: 13.5px;
+  color: #cbd5e1;
+}
+
+.service-care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.service-care-item {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.service-care-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.service-care-item span {
+  display: block;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   CALCULATOR 25-YR IMPACT & WHATSAPP SHARE
+   ========================================================== */
+
+.calc-impact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.calc-impact-pill {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.calc-impact-pill small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #047857;
+  letter-spacing: 0.4px;
+}
+
+.calc-impact-pill strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: #064e3b;
+}
+
+.calc-wa-share-btn {
+  width: 100%;
+  margin-top: 14px;
+  background: #10b981;
+  color: #ffffff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+  transition: var(--transition);
+}
+
+.calc-wa-share-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .solar-orb-ring,
   .solar-orb-core,
@@ -3332,6 +3525,10 @@ section {
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
+  }
+  .system-types-grid,
+  .service-care-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -3733,6 +3930,14 @@ section {
   .process-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+  .system-types-grid,
+  .service-care-grid,
+  .calc-impact-row {
+    grid-template-columns: 1fr;
+  }
+  .service-care-strip {
+    padding: 22px 16px;
   }
   .process-card {
     padding: 22px 18px;
