@@ -150,7 +150,7 @@
 <h3>Attendance Closing Time</h3>
 <p class="hintText" style="color:#94a3b8;font-size:13px;margin-bottom:12px;">Set the daily check-in deadline. Employee portal countdown will calculate dynamically based on this time.</p>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-  <select id="closeHourInput" style="padding:10px 14px;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:8px;font-size:15px;font-weight:700;">
+  <select id="closeHourInput" style="padding:10px 14px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-weight:700;">
     <option value="1">01</option>
     <option value="2">02</option>
     <option value="3">03</option>
@@ -165,7 +165,7 @@
     <option value="12">12</option>
   </select>
   <span style="font-size:20px;font-weight:800;color:#f59e0b;">:</span>
-  <select id="closeMinuteInput" style="padding:10px 14px;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:8px;font-size:15px;font-weight:700;">
+  <select id="closeMinuteInput" style="padding:10px 14px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-weight:700;">
     <option value="0" selected>00</option>
     <option value="5">05</option>
     <option value="10">10</option>
@@ -175,7 +175,7 @@
     <option value="45">45</option>
     <option value="59">59</option>
   </select>
-  <select id="closeAmpmInput" style="padding:10px 14px;background:#0f172a;color:#fbbf24;border:1px solid rgba(245,158,11,0.4);border-radius:8px;font-size:15px;font-weight:800;">
+  <select id="closeAmpmInput" style="padding:10px 14px;background:#fff7ed;color:#ea580c;border:1px solid #fdba74;border-radius:10px;font-size:15px;font-weight:800;">
     <option value="AM" selected>AM</option>
     <option value="PM">PM</option>
   </select>
@@ -191,6 +191,7 @@
 <h3>Employee Attendance Report</h3>
 <input type="month" id="reportMonth">
 <button class="action" onclick="generateAttendanceReport()">Generate</button>
+<button class="action" onclick="exportAttendanceCSV()">📥 Export Attendance CSV</button>
 <div id="attendanceReportData"></div>
 </div>
 </div>
@@ -202,7 +203,7 @@
 
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
 <input type="text" id="searchInput" placeholder="Search Customer / Executive / Phone..." style="flex:1;min-width:200px;">
-<select id="adminErpMonthFilter" style="padding:8px 14px;background:#0f172a;color:#fbbf24;border:1px solid rgba(245,158,11,0.4);border-radius:8px;font-weight:700;font-size:13px;">
+<select id="adminErpMonthFilter" style="padding:8px 14px;background:#fff7ed;color:#ea580c;border:1px solid #fdba74;border-radius:10px;font-weight:700;font-size:13px;">
   <option value="current">📅 This Month (Fast)</option>
   <option value="all">🌐 All Records</option>
 </select>
@@ -332,7 +333,7 @@ This permanently deletes the record and its full payment history. This cannot be
 </select>
 
 <label class="popupLabel" style="color:#10b981;">Work Status (Admin Only)</label>
-<select id="adminEditWorkStatus" style="width:100%;padding:8px;border-radius:6px;border:1px solid #10b981;background:#0f172a;color:#fff;margin-bottom:8px;font-weight:700;">
+<select id="adminEditWorkStatus" style="width:100%;padding:8px;border-radius:8px;border:1px solid #10b981;background:#ffffff;color:#0f172a;margin-bottom:8px;font-weight:700;">
   <option value="Not Completed">Not Completed ⏳</option>
   <option value="Completed">Completed ✅</option>
 </select>
@@ -402,6 +403,7 @@ This permanently deletes the record and its full payment history. This cannot be
 <option value="Site Visit">Site Visit</option>
 <option value="Service Request">Service Request</option>
 </select>
+<button type="button" class="action" onclick="exportWebsiteLeadsCSV()">📥 Export Leads CSV</button>
 </div>
 <div class="tableScroll">
 <table>

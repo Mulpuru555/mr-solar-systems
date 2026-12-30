@@ -8,7 +8,8 @@ import {
   doc,
   updateDoc,
   query,
-  orderBy
+  orderBy,
+  limit
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 let allLeads = [];
@@ -99,7 +100,7 @@ if (tableEl) {
   };
 
   try {
-    const q = query(collection(db, "websiteLeads"), orderBy("createdAt", "desc"));
+    const q = query(collection(db, "websiteLeads"), orderBy("createdAt", "desc"), limit(300));
     onSnapshot(q, (snap) => {
       allLeads = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       render();
@@ -113,3 +114,24 @@ if (tableEl) {
 
 if (searchInput) searchInput.addEventListener("input", render);
 if (typeFilter) typeFilter.addEventListener("change", render);
+
+window.exportWebsiteLeadsCSV = function () {
+  if (!allLeads || allLeads.length === 0) {
+    alert("No website leads to export.");
+    return;
+  }
+  const headers = ["Name", "Mobile", "Location", "Type", "Service", "Status", "Date"];
+  const rows = allLeads.map(l => {
+    const dt = l.createdAt?.toDate ? l.createdAt.toDate().toLocaleString("en-IN") : "";
+    return [l.name || "", l.mobile || "", l.location || "", l.type || "", l.serviceType || "", l.status || "New", dt]
+      .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+  });
+  const csv = [headers.join(","), ...rows].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `mr-solar-website-leads-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};

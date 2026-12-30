@@ -100,7 +100,7 @@ window.loginUser = async function () {
     const accountStatus = userData.accountStatus || "active";
 
     // 🔴 Block check (employees only)
-    if (role === "employee" && accountStatus === "blocked") {
+    if ((role === "employee" || role === "technician") && accountStatus === "blocked") {
       showLoginMessage("Your account is blocked due to absence. Contact Admin.", "error");
       await signOut(auth);
       setLoginLoading(false);
@@ -116,27 +116,27 @@ window.loginUser = async function () {
 
     if (role === "admin") {
 
-      window.location.href = "/pages/admin.html";
+      window.location.href = "admin.html";
 
     }
 
     else if (role === "manager") {
 
-      window.location.href = "/pages/manager.html";
+      window.location.href = "manager.html";
 
     }
 
-    else if (role === "employee") {
+    else if (role === "employee" || role === "technician") {
 
       // ✅ NEW: branch check added
 
       if (branch === "chirala") {
 
-        window.location.href = "/pages/chirala-attendance.html";
+        window.location.href = "chirala-attendance.html";
 
       } else {
 
-        window.location.href = "/pages/employee.html";
+        window.location.href = "employee.html";
 
       }
 
@@ -185,7 +185,7 @@ window.resetPassword = async function () {
 
 window.logoutUser = async function () {
   await signOut(auth);
-  window.location.href = "/index.html";
+  window.location.href = "../index.html";
 };
 
 
@@ -198,7 +198,7 @@ export function checkSession(requiredRole) {
   onAuthStateChanged(auth, async (user) => {
 
     if (!user) {
-      window.location.href = "/index.html";
+      window.location.href = "../index.html";
       return;
     }
 
@@ -207,7 +207,7 @@ export function checkSession(requiredRole) {
 
     if (!docSnap.exists()) {
       await signOut(auth);
-      window.location.href = "/index.html";
+      window.location.href = "../index.html";
       return;
     }
 
@@ -216,15 +216,16 @@ export function checkSession(requiredRole) {
     const accountStatus = userData.accountStatus || "active";
 
     // 🔴 Block employees only
-    if (role === "employee" && accountStatus === "blocked") {
+    if ((role === "employee" || role === "technician") && accountStatus === "blocked") {
       alert("Your account is blocked. Contact Admin.");
       await signOut(auth);
-      window.location.href = "/index.html";
+      window.location.href = "../index.html";
       return;
     }
 
-    if (role !== requiredRole) {
-      window.location.href = "/index.html";
+    const roleMatches = role === requiredRole || (requiredRole === "employee" && role === "technician");
+    if (!roleMatches) {
+      window.location.href = "../index.html";
     }
 
   });

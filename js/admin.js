@@ -650,3 +650,41 @@ window.deleteHoliday = async function (date) {
 };
 
 loadHolidays();
+
+// ==========================================
+// EXPORT ATTENDANCE CSV (SAFE READ-ONLY)
+// ==========================================
+window.exportAttendanceCSV = async function () {
+  const monthInput = document.getElementById("reportMonth")?.value || "";
+  try {
+    const snap = await getDocs(collection(db, "attendance"));
+    const rows = [];
+    snap.forEach(d => {
+      const data = d.data();
+      if (monthInput && !(data.date || "").startsWith(monthInput)) return;
+      rows.push([
+        data.date || "",
+        data.employeeName || data.name || "",
+        data.employeeEmail || "",
+        data.branch || "",
+        data.status || "",
+        data.type || "",
+        data.checkInTime || ""
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    });
+    if (rows.length === 0) {
+      alert("No attendance records found for the selected filter.");
+      return;
+    }
+    const csv = ["Date,Employee,Email,Branch,Status,Type,Check-In Time", ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mr-solar-attendance-${monthInput || "all"}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert("Failed to export attendance: " + err.message);
+  }
+};

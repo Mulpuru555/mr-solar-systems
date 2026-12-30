@@ -86,7 +86,10 @@ service cloud.firestore {
 
     match /attendance/{docId} {
       allow read: if isLoggedIn();
-      allow create, update: if isLoggedIn();
+      allow create: if isLoggedIn();
+      allow update: if isAdmin()
+        || isManager()
+        || (isLoggedIn() && (resource.data.employeeId == request.auth.uid || resource.data.userId == request.auth.uid));
       allow delete: if isAdmin();
     }
 
@@ -122,27 +125,39 @@ service cloud.firestore {
        ========================================================== */
 
     match /inventory/{docId} {
-      allow read, write: if isLoggedIn();
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /inventoryItems/{docId} {
-      allow read, write: if isLoggedIn();
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /purchaseRecords/{docId} {
-      allow read, write: if isLoggedIn();
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /distributionRecords/{docId} {
-      allow read, write: if isLoggedIn();
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /issueRecords/{docId} {
-      allow read, write: if isLoggedIn();
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /vendors/{docId} {
-      allow read, write: if isLoggedIn();
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     /* ==========================================================
